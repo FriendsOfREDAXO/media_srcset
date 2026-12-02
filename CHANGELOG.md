@@ -7,6 +7,10 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [3.0.2] – 2026-12-02
+
+- Sets verarbeiten auch Bilder, die ein vorheriger Effekt erzeugt hat, z. B. die erste Seite eines PDF über `convert2img`. Bisher kam dann das unverkleinerte Bild ohne Zuschnitt heraus, weil Quellpfad und Dateiname noch auf das Dokument zeigten.
+
 ## [3.0.1] - 2026-10-10
 
 ### Fixed (Behoben)

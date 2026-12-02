@@ -29,12 +29,17 @@ class rex_effect_media_srcset_set extends rex_effect_abstract
         $mimeType = strtolower((string) rex_file::mimeType($sourcePath));
         $extension = strtolower((string) rex_file::extension($sourceFile !== '' ? $sourceFile : $sourcePath));
 
+        // Ein vorheriger Effekt hat schon ein Rasterbild erzeugt (z. B. convert2img: erste Seite eines PDF).
+        // Mit Imagick tauscht er nur das Bild im Speicher, Quellpfad und Dateiname bleiben die des Dokuments.
+        $format = strtolower((string) $this->media->getFormat());
+        $converted = $format !== $extension && $this->isSupportedRasterImage('', $format);
+
         // SVG immer unveraendert ausliefern (kein Rasterizing).
-        if ($mimeType === 'image/svg+xml' || $extension === 'svg') {
+        if (!$converted && ($mimeType === 'image/svg+xml' || $extension === 'svg')) {
             return;
         }
 
-        if (!$this->isSupportedRasterImage($mimeType, $extension)) {
+        if (!$converted && !$this->isSupportedRasterImage($mimeType, $extension)) {
             return;
         }
 

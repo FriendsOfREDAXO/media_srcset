@@ -7,6 +7,10 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unreleased]
 
+## [3.0.3] – 2026-12-15
+
+- Cache-Pfad mit media_negotiator berücksichtigt jetzt dessen PNG-Einstellung (`-png1` „PNG“, `-png2` „WebP verlustfrei“ ab media_negotiator 6.6.0), wie es media_negotiator für eigene Typen tut. Bisher lieferten die Breiten eines Sets nach einem Wechsel der Einstellung weiter die alten Dateien aus dem Cache, bis der Media-Manager-Cache geleert wurde.
+
 ## [3.0.2] – 2026-12-02
 
 - Sets verarbeiten auch Bilder, die ein vorheriger Effekt erzeugt hat, z. B. die erste Seite eines PDF über `convert2img`. Bisher kam dann das unverkleinerte Bild ohne Zuschnitt heraus, weil Quellpfad und Dateiname noch auf das Dokument zeigten.

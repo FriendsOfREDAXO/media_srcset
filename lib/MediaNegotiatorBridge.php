@@ -54,6 +54,16 @@ class MediaNegotiatorBridge
         $cacheKey .= '-im' . ((bool) rex_config::get('media_negotiator', 'force_imagick', false) ? '1' : '0');
         $cacheKey .= '-davif' . ((bool) rex_config::get('media_negotiator', 'disable_avif', false) ? '1' : '0');
         $cacheKey .= '-pref' . $helperClass::getPreferredFormat();
+        // PNG-Modus von media_negotiator (ab 6.5.0: -png1 = PNG bleibt PNG, ab 6.6.0: -png2 = verlustfreies WebP).
+        // Gleiche Endung wie media_negotiator, sonst liefert ein Wechsel des Modus alte Cache-Dateien aus.
+        if (method_exists($helperClass, 'pngMode')) {
+            $pngMode = (int) $helperClass::pngMode();
+            if ($pngMode > 0) {
+                $cacheKey .= '-png' . $pngMode;
+            }
+        } elseif (method_exists($helperClass, 'pngLossless') && $helperClass::pngLossless()) {
+            $cacheKey .= '-png1';
+        }
 
         /** @var string|null $currentCachePath */
         $currentCachePath = $mediaManager->getCachePath();
